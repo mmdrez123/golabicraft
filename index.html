@@ -60,6 +60,15 @@ section.content{padding:90px 0}.section-head{margin-bottom:38px}.section-head h2
   .hero::before { background: linear-gradient(0deg, #0b130ef2, #0b130e72); }
   .hero .hero-inner { padding: 95px 0 42px; }
 }
+
+.feature-gallery{margin-block:24px 36px}
+.feature-gallery figure{margin:0;overflow:hidden;border:1px solid #335349;border-radius:16px;background:#0a1d1b}
+.feature-poster img{display:block;width:100%;height:auto}
+.feature-gallery h2{margin-block:24px 12px}
+.vehicle-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vehicle-gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#000;padding:12px}
+.vehicle-gallery figcaption{padding:10px 16px;font-weight:700}
+@media(max-width:520px){.vehicle-gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -76,7 +85,22 @@ section.content{padding:90px 0}.section-head{margin-bottom:38px}.section-head h2
     </video>
   </div>
 </section>
-<section class="content" id="city"><div class="wrap"><div class="section-head"><h2>امکانات شهر</h2></div><div class="cards"><article class="card"><h3>گوشی داخل بازی</h3><p>برای هماهنگی با شهروندها گوشی شخصیتت را باز کن. بخش پلیس برای بازیکن‌هایی است که نقش پلیس دارند.</p></article><article class="card"><h3>خودپرداز ATM</h3><p>برای بررسی موجودی پول بازی به خودپرداز شهر سر بزن.</p></article><article class="card"><h3>صرافی</h3><p>با بلاک صرافی تعامل کن تا منوی مبادله را داخل بازی ببینی.</p></article></div></div></section>
+<section class="content" id="city"><div class="wrap"><div class="section-head"><h2>امکانات شهر</h2></div><div class="cards"><article class="card"><h3>گوشی داخل بازی</h3><p>برای هماهنگی با شهروندها گوشی شخصیتت را باز کن. بخش پلیس برای بازیکن‌هایی است که نقش پلیس دارند.</p></article><article class="card"><h3>خودپرداز ATM</h3><p>برای بررسی موجودی پول بازی به خودپرداز شهر سر بزن.</p></article><article class="card"><h3>صرافی</h3><p>با بلاک صرافی تعامل کن تا منوی مبادله را داخل بازی ببینی.</p></article></div><section class="feature-gallery" id="feature-gallery" aria-label="تصاویر ویژگی‌های گلابی‌کرفت">
+  <figure class="feature-poster">
+    <img src="./images/phone-atm-update.webp" width="1672" height="941" loading="lazy" decoding="async" alt="آپدیت گلابی‌کرفت. گوشی رول‌پلی برای هماهنگی با شهروندها و دسترسی ویژهٔ رنک پلیس. خودپرداز شهر برای بررسی موجودی پول بازی.">
+  </figure>
+  <h2>ماشین‌های گلابی‌کرفت</h2>
+  <div class="vehicle-gallery">
+    <figure>
+      <img src="./images/blue-pickup.webp" width="684" height="403" loading="lazy" decoding="async" alt="مدل پیکسلی وانت آبی">
+      <figcaption>وانت آبی</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/white-peugeot.webp" width="775" height="358" loading="lazy" decoding="async" alt="مدل پیکسلی پژو سفید">
+      <figcaption>پژو سفید</figcaption>
+    </figure>
+  </div>
+</section></div></section>
 <section class="content" id="adventures"><div class="wrap"><div class="section-head"><small>وقت ماجراجوییه</small><h2>ماجراجویی بعدی تو چیه؟</h2><p>یکی رو انتخاب کن و وارد بازی شو.</p></div><div class="cards"><article class="card"><div class="icon">🎭</div><h3>رول‌پلی (Roleplay)</h3><p>یک شخصیت انتخاب کن، زندگی خودت رو توی شهر بساز و داستان مخصوص خودت رو بازی کن.</p><a class="label" href="#servers">ورود به رول‌پلی ←</a></article><article class="card"><div class="icon">🕶️</div><h3>خلافکاری و تعقیب‌وگریز</h3><p>نقش خلافکار رو بازی کن، مأموریت انجام بده و از دست پلیس فرار کن.</p><a class="label" href="#servers">شروع مأموریت ←</a></article><article class="card"><div class="icon">🚓</div><h3>پلیس و شهروندی</h3><p>از شهر محافظت کن، قانون رو اجرا کن یا زندگی روزمره‌ات رو در شهر ادامه بده.</p><a class="label" href="#servers">انتخاب نقش ←</a></article></div></div></section>
 <section class="content store" id="store"><div class="wrap"><div class="section-head"><small>GOLABI MARKET / 02</small><h2>فروشگاه گلابی‌کرفت</h2><p>رنک گلابی، پول بازی و آیتم‌های ویژه را کشف کن.</p></div>
 <div class="store-tools"><div class="store-note">🧪 نسخه آزمایشی؛ قیمت‌ها پیشنهادی‌اند، پرداخت و تحویل واقعی فعال نیست.</div><button class="cart-btn" id="toggleCart" type="button" aria-controls="demoCart" aria-expanded="false">🛒 سبد خرید <span class="cart-count" id="cartCount">۰</span></button></div>
