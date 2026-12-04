@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {Readable} from 'node:stream';
 import {DatabaseSync} from 'node:sqlite';
 import market from './market-api.mjs';
+import {createZibal, zibalDisabled} from './zibal.mjs';
 
 const origin = process.env.GOLABI_WEB_ORIGIN || 'https://mmdrez123.github.io';
 const adminToken = process.env.GOLABI_ADMIN_TOKEN;
@@ -24,11 +25,22 @@ try {
     sqlite.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
     sqlite.exec('INSERT INTO migrations (version) VALUES (1)');
   }
+  if (!sqlite.prepare('SELECT version FROM migrations WHERE version = 2').get()) {
+    sqlite.exec(readFileSync(new URL('./zibal.sql', import.meta.url), 'utf8'));
+    sqlite.exec('INSERT INTO migrations (version) VALUES (2)');
+  }
   sqlite.exec('COMMIT');
 } catch (error) {
   sqlite.exec('ROLLBACK');
   throw error;
 }
+
+const zibal = createZibal({
+  db:sqlite, merchant:process.env.ZIBAL_MERCHANT?.trim(),
+  apiOrigin:process.env.GOLABI_API_ORIGIN,
+  shopUrl:process.env.GOLABI_SHOP_URL || new URL('/golabicraft/shop.html', origin).href,
+  allowLive:process.env.ZIBAL_LIVE === '1'
+});
 
 const db = {
   prepare(sql) {
@@ -85,7 +97,8 @@ const server = createServer(async (req, res) => {
     }
     if (!req.url?.startsWith('/api/')) return reply(res, 404, 'مسیر پیدا نشد.');
 
-    const admin = req.url.startsWith('/api/admin/');
+    const url = new URL(req.url, 'http://api.local');
+    const admin = url.pathname.startsWith('/api/admin/');
     const address = req.socket.remoteAddress || '';
     if (admin && limited('admin:' + address, 60)) return reply(res, 429, 'چند لحظه دیگر تلاش کن.');
     if (req.method === 'POST' && limited('write:' + address, 60)) {
@@ -103,11 +116,19 @@ const server = createServer(async (req, res) => {
     const headers = {};
     if (req.headers['content-type']) headers['content-type'] = req.headers['content-type'];
     if (req.headers['content-length']) headers['content-length'] = req.headers['content-length'];
-    const input = new Request(new URL(req.url, 'http://api.local'), {
+    let output;
+    if (url.pathname === '/api/zibal/callback' && req.method === 'GET') {
+      if (limited('zibal-callback:' + address, 60)) return reply(res, 429, 'چند لحظه دیگر تلاش کن.');
+      output = zibal ? await zibal.callbackResponse(url) : zibalDisabled();
+    }
+    const paymentAction = url.pathname.match(/^\/api\/orders\/([^/]+)\/(pay|verify)$/);
+    if (paymentAction && req.method === 'POST') {
+      output = zibal ? await zibal.action(paymentAction[1], paymentAction[2], userId) : zibalDisabled();
+    }
+    if (!output) output = await market.fetch(new Request(url, {
       method:req.method, headers,
       ...(req.method === 'POST' || req.method === 'PATCH' ? {body:Readable.toWeb(req), duplex:'half'} : {})
-    });
-    const output = await market.fetch(input, {DB:db, userId, adminAccess});
+    }), {DB:db, userId, adminAccess, paymentMode:zibal?.mode || 'off'});
     const body = await output.text();
     res.writeHead(output.status, Object.fromEntries(output.headers));
     res.end(body);

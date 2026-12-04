@@ -81,7 +81,10 @@ function supportDetails(input) {
 function shape(row) {
   return {
     id:row.id, player:row.player, kind:row.kind, total:row.total, status:row.status,
-    createdAt:row.created_at, response:row.response, details:JSON.parse(row.details)
+    createdAt:row.created_at, response:row.response, details:JSON.parse(row.details),
+    ...(row.kind === 'order' && {payment:{
+      state:row.payment_state || 'none', mode:row.payment_mode || null, reference:row.bank_reference || null
+    }})
   };
 }
 
@@ -119,6 +122,7 @@ async function submit(request, db, userId, kind) {
 
 async function api(request, env, pathname) {
   if (pathname === '/api/catalog' && request.method === 'GET') return json(catalog);
+  if (pathname === '/api/payment-config' && request.method === 'GET') return json({mode:env.paymentMode});
   const userId = env.userId;
   if (!userId) return error('برای پیگیری، دسترسی مرورگر به ذخیره‌سازی را فعال کن.', 401);
   const match = pathname.match(/^\/api\/(admin\/)?(orders|tickets)(?:\/([^/]+))?$/);
@@ -129,9 +133,11 @@ async function api(request, env, pathname) {
   if (!env.DB) return error('ثبت درخواست موقتاً در دسترس نیست.', 503);
 
   if (request.method === 'GET' && !id) {
+    const select = `SELECT s.*, p.state AS payment_state, p.mode AS payment_mode, p.bank_reference
+      FROM submissions s LEFT JOIN zibal_payments p ON p.order_id = s.id`;
     const query = admin
-      ? env.DB.prepare('SELECT * FROM submissions WHERE kind = ? ORDER BY created_at DESC LIMIT 100').bind(kind)
-      : env.DB.prepare('SELECT * FROM submissions WHERE user_id = ? AND kind = ? ORDER BY created_at DESC LIMIT 30').bind(userId, kind);
+      ? env.DB.prepare(select + ' WHERE s.kind = ? ORDER BY s.created_at DESC LIMIT 100').bind(kind)
+      : env.DB.prepare(select + ' WHERE s.user_id = ? AND s.kind = ? ORDER BY s.created_at DESC LIMIT 30').bind(userId, kind);
     const {results} = await query.all();
     return json(results.map(shape));
   }

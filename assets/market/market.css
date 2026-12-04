@@ -61,3 +61,5 @@ footer {border-block-start:1px solid var(--line);border-block-end:0;color:var(--
 @media(max-width:770px) {.shop-layout,.support-layout {grid-template-columns:1fr}.checkout {position:static}.hero {padding-block-start:2.5rem}}
 @media(max-width:470px) {.products,.field-grid {grid-template-columns:1fr}nav {gap:.8rem}.navigation {padding-block:.65rem;min-height:auto}}
 #admin-login {max-width:23rem;margin-block-end:1rem}
+.payment-controls {display:flex;flex-wrap:wrap;gap:.45rem;margin-block-start:.6rem}
+.payment-controls .feedback {flex-basis:100%}

@@ -9,13 +9,13 @@
   <header><div class="wrap navigation"><a class="brand" href="./"><span>🍐</span> گلابی‌کرفت</a><nav aria-label="منوی اصلی"><a href="./">خانه</a><a href="./shop.html" aria-current="page">فروشگاه</a><a href="./support.html">پشتیبانی</a></nav></div></header>
   <main class="wrap">
     <section class="hero"><h1>فروشگاه گلابی‌کرفت</h1><p>رنک گلابی، پول بازی و آیتم‌های رول‌پلی رو انتخاب کن.</p></section>
-    <div class="callout">قیمت‌ها پیشنهادی‌اند. ثبت سفارش برای بررسی تیم گلابی‌کرفت است و در این مرحله پرداختی انجام نمی‌شود.</div>
+    <div class="callout" id="payment-note">سفارش پس از ثبت در بخش «سفارش‌های من» قابل پیگیری است.</div>
     <div class="shop-layout">
       <section aria-label="محصولات" class="products" id="products"><p role="status">در حال دریافت محصولات…</p></section>
       <aside class="panel checkout" aria-labelledby="cart-title">
         <h2 id="cart-title">سبد خرید</h2>
         <div id="cart" aria-live="polite"></div>
-        <div class="total"><span>جمع پیشنهادی</span><strong id="total">۰ تومان</strong></div>
+        <div class="total"><span id="total-label">جمع پیشنهادی</span><strong id="total">۰ تومان</strong></div>
         <form id="order-form">
           <label for="order-player">نام کاربری ماینکرفت</label>
           <input id="order-player" name="player" dir="ltr" autocomplete="username" required pattern="[A-Za-z0-9_]{3,16}" maxlength="16" title="۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط">

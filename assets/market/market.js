@@ -3,6 +3,11 @@ import {apiOrigin} from './config.js';
 const endpoint = parseEndpoint(apiOrigin);
 const disconnected = 'ثبت درخواست هنوز به سرویس ذخیره‌سازی وصل نشده است.';
 let adminKey = '';
+let paymentMode = 'off';
+const paymentStates = {
+  none:'پرداخت نشده', creating:'آماده‌سازی پرداخت', ready:'در انتظار تأیید پرداخت',
+  paid:'پرداخت تأیید شد', review:'نیازمند بررسی پرداخت'
+};
 
 function parseEndpoint(value) {
   try {
@@ -92,11 +97,65 @@ function makeRecord(record, admin) {
     }
   } else {
     article.append(node('p', record.details.items.map(item => item.name + ' × ' + currency.format(item.quantity)).join('، ')));
-    article.append(node('p', 'جمع پیشنهادی ' + money(record.total)));
+    const name = record.payment.mode === 'sandbox' ? 'پرداخت آزمایشی' : 'پرداخت';
+    const amountLabel = record.payment.mode === 'live' || paymentMode === 'live' ? 'جمع سفارش ' : 'جمع پیشنهادی ';
+    article.append(node('p', amountLabel + money(record.total)));
+    article.append(node('p', name + ' · ' + paymentStates[record.payment.state]));
+    if (record.payment.reference) {
+      const ref = node('p', 'شماره مرجع بانکی ');
+      ref.append(trackingCode(record.payment.reference));
+      article.append(ref);
+    }
+    if (!admin && paymentMode !== 'off' && record.status !== 'closed' &&
+        ['none', 'creating', 'ready'].includes(record.payment.state)) {
+      article.append(paymentControls(record));
+    }
   }
   if (record.response) article.append(node('p', 'پاسخ تیم گلابی‌کرفت\n' + record.response));
   if (admin) article.append(managementForm(record, head.lastElementChild));
   return article;
+}
+
+function paymentControls(record) {
+  const box = node('div', undefined, 'payment-controls');
+  const pay = node('button', paymentMode === 'sandbox' ? 'پرداخت آزمایشی با زیبال' : 'پرداخت با زیبال', 'primary');
+  pay.type = 'button';
+  const notice = node('div', undefined, 'feedback');
+  notice.setAttribute('role', 'status');
+  notice.hidden = true;
+  box.append(pay);
+  async function act(action, control) {
+    control.disabled = true;
+    try {
+      const result = await request('/api/orders/' + record.id + '/' + action, 'POST', {});
+      if (action === 'pay') {
+        const url = new URL(result.url);
+        if (url.origin !== 'https://gateway.zibal.ir' || !/^\/start\/\d+$/.test(url.pathname)) {
+          throw new Error('نشانی درگاه معتبر نیست.');
+        }
+        location.assign(url.href);
+        return;
+      }
+      if (result.state === 'paid' || result.state === 'review') {
+        await loadRecords('orders');
+      } else {
+        showFeedback(notice, 'زیبال هنوز پرداخت را تأیید نکرده است.');
+      }
+    } catch (issue) {
+      showFeedback(notice, issue.message, true);
+    } finally {
+      control.disabled = false;
+    }
+  }
+  pay.addEventListener('click', () => act('pay', pay));
+  if (record.payment.state === 'ready') {
+    const verify = node('button', 'بررسی پرداخت');
+    verify.type = 'button';
+    verify.addEventListener('click', () => act('verify', verify));
+    box.append(verify);
+  }
+  box.append(notice);
+  return box;
 }
 
 let renderRevision = 0;
@@ -174,7 +233,9 @@ function connectForm(form, plural, collect, done, settled) {
     showFeedback(feedback, 'در حال ثبت…');
     try {
       const entry = await request('/api/' + plural, 'POST', {...payload, key});
-      const message = plural === 'orders' ? 'سفارش ذخیره شد. کد پیگیری ' : 'درخواست ذخیره شد. کد پیگیری ';
+      const message = plural === 'orders'
+        ? (paymentMode === 'off' ? 'سفارش ذخیره شد. کد پیگیری ' : 'سفارش ذخیره شد. پرداخت از فهرست زیر در دسترس است. کد پیگیری ')
+        : 'درخواست ذخیره شد. کد پیگیری ';
       showFeedback(feedback, message);
       feedback.append(trackingCode(entry.id));
       previous = undefined;
@@ -200,6 +261,7 @@ async function shop() {
   const button = form.querySelector('button[type="submit"]');
   const cart = new Map();
   const storageKey = 'gc-market-million-v1';
+  const paymentConfig = endpoint ? request('/api/payment-config').catch(() => null) : Promise.resolve(null);
   const catalog = await fetch(new URL('./catalog.json', import.meta.url)).then(response => {
     if (!response.ok) throw new Error('دریافت محصولات انجام نشد.');
     return response.json();
@@ -270,6 +332,19 @@ async function shop() {
   }), () => cart.clear(), render);
   render();
   if (!endpoint) showFeedback(feedback, disconnected, true);
+  paymentMode = (await paymentConfig)?.mode || 'off';
+  const paymentNote = document.querySelector('#payment-note');
+  if (paymentMode === 'sandbox') {
+    paymentNote.textContent = 'درگاه در حالت آزمایشی است و پرداخت واقعی انجام نمی‌شود.';
+  } else if (paymentMode === 'live') {
+    paymentNote.textContent = 'بعد از ثبت سفارش، آن را در فهرست پایین پیدا کن و با زیبال پرداخت کن. تحویل توسط تیم پشتیبانی انجام می‌شود.';
+    document.querySelector('#total-label').textContent = 'جمع سفارش';
+  } else {
+    paymentNote.textContent = 'قیمت‌ها پیشنهادی‌اند. درگاه پرداخت آنلاین هنوز فعال نشده است.';
+  }
+  if (new URL(location.href).searchParams.has('payment')) {
+    showFeedback(feedback, 'از زیبال برگشتی. نتیجهٔ ثبت‌شده در بخش «سفارش‌های من» نمایش داده می‌شود.');
+  }
   await loadRecords('orders');
 }
 
