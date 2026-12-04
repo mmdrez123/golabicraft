@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b100d"><title>مدیریت سفارش و پشتیبانی | گلابی‌کرفت</title>
+  <link rel="stylesheet" href="./assets/market/market.css"><script type="module" src="./assets/market/market.js"></script>
+</head>
+<body data-page="manage">
+  <header><div class="wrap navigation"><a class="brand" href="./"><span>🍐</span> گلابی‌کرفت</a><nav aria-label="منوی اصلی"><a href="./">خانه</a><a href="./shop.html">فروشگاه</a><a href="./support.html">پشتیبانی</a></nav></div></header>
+  <main class="wrap">
+    <section class="hero"><h1>مدیریت فروشگاه و پشتیبانی</h1><p>سفارش‌ها و تیکت‌ها رو بررسی کن، وضعیت رو تغییر بده و پاسخ ثبت کن.</p></section>
+    <section class="panel history">
+      <form id="admin-login"><label>کلید مدیریت<input name="secret" type="password" dir="ltr" required autocomplete="off"></label><button type="submit" class="primary">ورود به مدیریت</button></form><div class="manage-controls" hidden><div role="group" aria-label="نوع درخواست"><button type="button" class="secondary" data-view="orders" aria-pressed="true">سفارش‌ها</button><button type="button" class="secondary" data-view="tickets" aria-pressed="false">تیکت‌ها</button></div><div><button id="refresh" type="button" class="secondary">به‌روزرسانی</button> <button id="admin-logout" type="button" class="secondary">خروج</button></div></div>
+      <div id="records" aria-live="polite">در حال دریافت…</div>
+    </section>
+  </main>
+  <footer><div class="wrap footer"><a href="./">🍐 گلابی‌کرفت</a></div></footer>
+</body></html>
