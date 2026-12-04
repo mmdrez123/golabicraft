@@ -1,115 +1,155 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10150f"><meta name="description" content="گلابی‌کرفت؛ دنیای ماینکرفت، سرور و ماجراجویی.">
-<title>گلابی‌کرفت | سرور رول‌پلی ماینکرفت و فروشگاه</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-.demo-result{margin-top:15px;padding:14px;border-radius:8px;background:#24321f;color:#eaffd5;display:none;line-height:1.9}
-@media(max-width:540px){.demo-form{grid-template-columns:1fr}}
-
-
-/* GolabiCraft 2.0 — visual system */
-:root{--lime:#c0fb52;--dark:#0b100d;--panel:#17211a;--muted:#a9b8aa;--white:#f6faf3;--line:#ffffff16}
-body{background:radial-gradient(ellipse at 90% 30%,#24352155,transparent 35%),var(--dark)}
-header{background:#0b100de8;height:auto;min-height:76px;box-shadow:0 10px 40px #0004}
-.brand{font-weight:900;letter-spacing:-.7px}.pear{border-radius:13px;background:linear-gradient(145deg,#d9ff87,#80c51c);box-shadow:0 0 28px #a9ef3538}
-nav a{padding:9px 0;position:relative}nav a:hover:after,nav a:focus-visible:after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--lime)}
-.join,.btn,.cart-btn,.buy-btn{border-radius:12px;transition:transform .2s,box-shadow .2s}.join:hover,.btn:hover,.cart-btn:hover,.buy-btn:hover{box-shadow:0 8px 26px #a9ef3533;transform:translateY(-2px)}
-.hero{min-height:720px;background-image:radial-gradient(ellipse at 20% 40%,#92c95455,transparent 35%),linear-gradient(150deg,#101e1c,#213d2b 40%,#414b38 70%,#141c17);isolation:isolate}
-.hero:before{background:linear-gradient(270deg,#0b100df5 0%,#0b100d9c 45%,transparent 85%),repeating-linear-gradient(90deg,transparent 0 63px,#d2fb6a0a 64px 65px);z-index:0}
-.hero:after{right:auto;left:2%;opacity:.45;background:linear-gradient(0deg,#17271f,#263b2c)}
-.hero-character{left:6%;height:min(88%,620px);max-width:48%;filter:drop-shadow(0 30px 35px #0009) drop-shadow(0 0 38px #99da4c38);animation:floatGC 6s ease-in-out infinite}
-@keyframes floatGC{50%{transform:translateY(-9px)}}.hero-inner{padding:110px 0 140px}.hero h1{font-size:clamp(3rem,7vw,6.1rem);letter-spacing:-2px;max-width:760px}.hero h1 span{color:var(--lime);text-shadow:0 0 38px #a9ef3544}.eyebrow{border-radius:99px;background:#a9ef3514;border-color:#a9ef3555;font-size:.86rem}.eyebrow:before{content:"✦";margin-left:8px;color:var(--lime)}.hero .intro{color:#d2dfd0;max-width:500px}.hero .actions{gap:14px}.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px;color:#c5d3c3;font-size:.83rem}.hero-meta span{padding:7px 12px;border:1px solid #ffffff25;border-radius:99px;background:#0b100d70}
-.quick a{border-radius:18px;background:linear-gradient(150deg,#26362b,#131c17);padding:21px;box-shadow:0 15px 40px #0006}.quick i{background:#b4fa3511;padding:6px;border-radius:12px}
-section.content{padding:90px 0}.section-head{margin-bottom:38px}.section-head h2{font-size:clamp(1.8rem,4vw,2.9rem);letter-spacing:-.8px}.section-head small{letter-spacing:.6px}
-.cards{gap:20px}.card{border-radius:20px;background:linear-gradient(145deg,#202e24,#111a15);padding:27px;box-shadow:0 14px 36px #0003}.card:before{content:"";position:absolute;top:0;inset-inline:18px;height:1px;background:linear-gradient(90deg,transparent,#c0fb5266,transparent);pointer-events:none}.card .icon{display:grid;place-items:center;width:78px;height:78px;background:radial-gradient(circle,#9ce83c29,#9ce83c06);border:1px solid #b8ff4b26;border-radius:18px;font-size:42px}.card h3{font-size:1.3rem;margin:14px 0 7px}.card .label{margin-top:20px}.gc-video-box{border:1px solid #c0fb5266;border-radius:24px;box-shadow:0 24px 80px #0008,0 0 50px #c0fb5212}
-.store{background:radial-gradient(ellipse at 90% 0,#354b2555,transparent 50%),#101813}.store-note{border-color:#b9fa5433;background:#b9fa540a;border-radius:12px}.store-tools{gap:15px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters button,.qty-btn,.clear-btn{font:inherit;cursor:pointer;border:1px solid #ffffff26;color:var(--white);background:#ffffff08;border-radius:10px;padding:8px 15px}.filters button[aria-pressed=true]{background:var(--lime);color:#15200f;border-color:var(--lime);font-weight:800}.store-product{min-height:295px}.store-product[hidden]{display:none}.store-product[data-category=rank]{background:radial-gradient(ellipse at 85% 0,#a8ef3533,transparent 65%),#17221a;border-color:#a8ef3566}.product-tag{align-self:flex-start;border-radius:99px;padding:4px 10px;font-size:.72rem;color:var(--lime);background:#a9ef3514;margin-bottom:13px;font-weight:800}.price{font-size:1.2rem}.price small{font-size:.72rem;color:var(--muted);font-weight:400}.demo-cart{border-radius:20px;padding:26px;box-shadow:0 20px 60px #0004}.cart-row{flex-wrap:wrap}.cart-qty{display:flex;align-items:center;gap:8px}.cart-row .qty-btn{background:#ffffff10;color:#fff;padding:6px 12px;min-width:36px}.cart-row .qty-btn:disabled{opacity:.4}.cart-row button[data-remove]{background:#e95d5d16;color:#ffb5b5;padding:7px 10px}.cart-total{font-size:1.35rem}.demo-form label{display:grid;gap:6px;color:var(--muted);font-size:.87rem}.demo-form input:focus{outline:2px solid var(--lime);outline-offset:2px}.demo-form button{grid-column:1/-1}.cart-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.cart-head h3{margin:0}.clear-btn{font-size:.85rem}.gc-toast{position:fixed;bottom:24px;left:24px;max-width:min(360px,calc(100% - 48px));background:#18271a;border:1px solid #c0fb5266;border-radius:14px;padding:14px 18px;z-index:40;color:#efffe2;box-shadow:0 8px 40px #0008;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.gc-toast.show{opacity:1;transform:none}.connection{display:grid;grid-template-columns:1fr 1fr;gap:18px}.connection .card{min-height:0}.connection .card p{margin-bottom:12px}.faq{max-width:900px;margin:auto}.faq details{background:#ffffff05;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:800}.faq details p{line-height:2;color:var(--muted);margin:12px 0 0}.final-cta{border:1px solid #b9fa5433;background:radial-gradient(ellipse at 15% 0,#8bcc3630,transparent 65%),#17221a;border-radius:24px;padding:32px;text-align:center;margin:0 auto 65px}.final-cta h2{margin:0 0 12px}.final-cta p{color:var(--muted)}footer{background:#090e0b;padding:35px 0}.foot-links{display:flex;gap:16px;flex-wrap:wrap}.foot-links a:hover{color:var(--lime)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
-@media(max-width:850px){header{min-height:80px}.hero{min-height:650px}.hero-character{max-width:42%;left:0}.hero .intro{max-width:55%}.quick a{padding:15px}.connection{grid-template-columns:1fr 1fr}}
-@media(max-width:540px){html{scroll-padding-top:130px}header .nav{justify-content:center;gap:5px}.nav nav{gap:7px 15px;flex-wrap:wrap}.hero{min-height:760px;align-items:flex-start}.hero-inner{padding:46px 0 300px;text-align:center}.hero h1{font-size:clamp(2.6rem,10vw,3.8rem);letter-spacing:-1px}.hero .intro{max-width:100%;margin-inline:auto}.hero .actions,.hero-meta{justify-content:center}.hero-character{left:50%;height:39%;max-width:80%;bottom:42px;transform:translateX(-50%);animation:none}.hero:before{background:linear-gradient(180deg,#0b100de0,transparent 85%)}.quick{margin-top:-36px}.quick i{padding:3px}.quick a{padding:11px 9px;border-radius:12px}.connection{grid-template-columns:1fr}.card{padding:21px}.cart-head{flex-wrap:wrap}.demo-cart{padding:17px}.cart-row{gap:8px}.gc-toast{bottom:12px;left:12px}.final-cta{padding:22px}section.content{padding:60px 0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f6faf3;font:16px/1.85 Vazirmatn,Tahoma,sans-serif}.wrap{width:min(1150px,92%);margin:auto}a{color:inherit;text-decoration:none}.nav,nav,.foot,.actions,.quick,.hero-meta,.store-tools,.cart-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.nav,.foot,.store-tools,.cart-row{justify-content:space-between;padding:15px 0}.pear,.btn,.join,.buy-btn,.cart-btn,.demo-form button{display:inline-block;background:var(--lime);padding:9px 16px;color:#14200e;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer}.hero{position:relative;overflow:hidden}.hero-inner{position:relative}.hero-character{position:absolute;object-fit:contain;top:10%;width:43%}.hero .intro,.hero h1{max-width:48%}.hero h1{line-height:1.2;margin:.3em 0}.eyebrow,.label,.section-head small,.price{color:var(--lime)}.hero-meta{margin-top:24px}.quick{margin-top:22px}.quick a{display:flex;align-items:center;gap:10px;flex:1}.quick small{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line)}.card h3,.section-head h2{margin:5px 0}.icon{font-size:30px}.buy-btn{margin-top:auto}.price{margin:8px 0}.demo-cart{display:none;background:var(--panel);margin-top:20px}.demo-cart.open{display:block}.store-note{padding:10px}.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.demo-form input{font:inherit;padding:8px;width:100%;border-radius:8px}.cart-row{border-bottom:1px solid var(--line)}.cart-total{margin:12px 0}section.content{padding:50px 0}footer{margin-top:24px}@media(max-width:650px){.hero .intro,.hero h1{max-width:100%}.hero .hero-inner{padding:36px 0 230px}.hero .hero-character{inset:auto 0 6px;width:100%;height:220px;max-width:100%}.hero{min-height:0}.nav{justify-content:center}.hero-meta,.actions{justify-content:center}.quick{flex-wrap:wrap}.connection,.demo-form{grid-template-columns:1fr}}
-
-.hero {
-  background: #19271e url("images/golabi-city-cover.webp") center center / cover no-repeat;
-  min-height: clamp(450px, 65vw, 710px);
-  display: grid;
-  align-items: center;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(270deg, #0b130eeb, #0b130eaa 43%, #0b130e10 85%);
-}
-.hero-inner { padding: 78px 0; }
-.hero .intro { color: #fff; }
-#servers .connection { grid-template-columns: minmax(0, 650px); }
-.trailer-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #111;
-  border-radius: 18px;
-}
-@media (max-width: 650px) {
-  .hero { background-position: 52% center; min-height: 510px; }
-  .hero::before { background: linear-gradient(0deg, #0b130ef2, #0b130e72); }
-  .hero .hero-inner { padding: 95px 0 42px; }
-}
-
-.feature-gallery{margin-block:24px 36px}
-.feature-gallery figure{margin:0;overflow:hidden;border:1px solid #335349;border-radius:16px;background:#0a1d1b}
-.feature-poster img{display:block;width:100%;height:auto}
-.feature-gallery h2{margin-block:24px 12px}
-.vehicle-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.vehicle-gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#000;padding:12px}
-.vehicle-gallery figcaption{padding:10px 16px;font-weight:700}
-@media(max-width:520px){.vehicle-gallery{grid-template-columns:1fr}}
-</style>
-<style>header{position:sticky;top:0;z-index:25;backdrop-filter:blur(16px);border-bottom:1px solid #c0fb522b}.hero{min-height:clamp(520px,72vw,780px)}.hero-inner{z-index:1}.hero h1{max-width:680px;text-shadow:0 6px 30px #000}.hero:after{display:none}.hero .secondary{background:#ffffff12;color:white;border:1px solid #ffffff50;backdrop-filter:blur(8px)}.hero .eyebrow{display:inline-block;padding:6px 14px}.card{transition:transform .22s,border-color .22s}.card:hover{transform:translateY(-4px);border-color:#c0fb5270}.quick a:hover{outline:1px solid #c0fb52}.muted{color:var(--muted)}.service-form{display:grid;gap:12px}.service-form label{display:grid;gap:5px;color:var(--muted)}.service-form input,.service-form textarea,.service-form select{background:#0b100d;color:#fff;border:1px solid #ffffff30;border-radius:10px;padding:10px;font:inherit;width:100%}.service-form output{color:var(--lime);font-size:.86rem}.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.media-grid a{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.media-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#090e0b;transition:transform .3s}.media-grid a:hover img{transform:scale(1.025)}.media-grid span{display:block;padding:12px 18px}.nav-toggle{display:none}.section-head:before{content:"";display:block;width:45px;height:3px;background:var(--lime);margin-bottom:14px;border-radius:9px}html{scroll-padding-top:110px}@media(max-width:850px){.nav-toggle{display:block}.nav nav{display:none;width:100%;padding:8px;order:5}.nav nav.open{display:flex}.nav{justify-content:space-between}.hero h1{max-width:100%}}@media(max-width:540px){.media-grid{grid-template-columns:1fr}.hero{min-height:520px}.hero .hero-inner{padding:55px 0}.quick a{min-width:42%}}@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}</style></head>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101815">
+  <meta name="description" content="گلابی‌کرفت، سرور رول‌پلی ماینکرفت جاوا با شهر، خودرو، گوشی و اقتصاد درون بازی. راهنمای اتصال، فروشگاه و پشتیبانی.">
+  <title>گلابی‌کرفت | سرور رول‌پلی ماینکرفت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
+</head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="pear">🍐</span><span>گلابی<b>‌کرفت</b></span></a><button class="btn nav-toggle" type="button" aria-expanded="false" aria-label="منوی سایت">☰</button><nav><a href="#home">خانه</a><a href="#city">امکانات شهر</a><a href="#trailer">تریلر</a><a href="./shop.html">فروشگاه</a><a href="./support.html">پشتیبانی</a><a href="#challenges">چالش‌ها</a><a href="#adventures">ماجراجویی‌ها</a><a href="#news">اخبار</a><a href="#guide">راهنما و قوانین</a><a href="#citizen">خدمات</a><a href="#gallery">گالری</a><a href="#servers">اتصال</a></nav><a class="join" href="#servers">ورود به سرور ←</a></div></header>
-<main>
-<section class="hero" id="home"><div class="pixel-hills"></div><div class="wrap hero-inner"><span class="eyebrow">GOLABICRAFT / ROLEPLAY WORLD</span><h1><span>گلابی‌کرفت</span><br>شهر تو، قوانین تو؟</h1><p class="intro">وارد نقش خودت شو؛ شهر بساز، خلافکار شو، مأموریت انجام بده و با دوستات توی دنیای ماینکرفتی گلابی‌کرفت ماجراجویی کن!</p><div class="actions"><a class="btn" href="#servers">چطور وارد بازی بشم؟</a><a class="btn secondary" href="./shop.html">فروشگاه گلابی ←</a></div><div class="hero-meta"><span>🎭 رول‌پلی شهری</span><span>🚓 پلیس و خلافکار</span><span>💰 اقتصاد درون بازی</span></div></div></section>
-<div class="wrap quick"><a href="#challenges"><i>🏆</i><div><strong>چالش‌ها</strong><small>رقابت و جایزه</small></div></a><a href="./shop.html"><i>🛒</i><div><strong>فروشگاه</strong><small>آیتم‌های ویژه</small></div></a><a href="#adventures"><i>⚔️</i><div><strong>ماجراجویی‌ها</strong><small>دنیای تازه منتظرته</small></div></a><a href="#servers"><i>🌐</i><div><strong>سرورها</strong><small>Minecraft Java Edition</small></div></a></div>
-<section class="content" id="trailer">
-  <div class="wrap">
-    <div class="section-head"><h2>تریلر گلابی‌کرفت</h2></div>
-    <video class="trailer-video" controls playsinline preload="none" poster="images/golabi-city-cover.webp" aria-label="تریلر گلابی‌کرفت">
-      <source src="trailer%20golabi.mp4" type="video/mp4">
-      برای تماشای تریلر <a href="trailer%20golabi.mp4">فایل ویدیو</a> را باز کن.
-    </video>
-  </div>
-</section>
-<section class="content" id="city"><div class="wrap"><div class="section-head"><h2>امکانات شهر</h2></div><div class="cards"><article class="card"><h3>گوشی داخل بازی</h3><p>برای هماهنگی با شهروندها گوشی شخصیتت را باز کن. بخش پلیس برای بازیکن‌هایی است که نقش پلیس دارند.</p></article><article class="card"><h3>خودپرداز ATM</h3><p>برای بررسی موجودی پول بازی به خودپرداز شهر سر بزن.</p></article><article class="card"><h3>صرافی</h3><p>با بلاک صرافی تعامل کن تا منوی مبادله را داخل بازی ببینی.</p></article></div><section class="feature-gallery" id="feature-gallery" aria-label="تصاویر ویژگی‌های گلابی‌کرفت">
-  <figure class="feature-poster">
-    <img src="./images/phone-atm-update.webp" width="1672" height="941" loading="lazy" decoding="async" alt="آپدیت گلابی‌کرفت. گوشی رول‌پلی برای هماهنگی با شهروندها و دسترسی ویژهٔ رنک پلیس. خودپرداز شهر برای بررسی موجودی پول بازی.">
-  </figure>
-  <h2>ماشین‌های گلابی‌کرفت</h2>
-  <div class="vehicle-gallery">
-    <figure>
-      <img src="./images/blue-pickup.webp" width="684" height="403" loading="lazy" decoding="async" alt="مدل پیکسلی وانت آبی">
-      <figcaption>وانت آبی</figcaption>
-    </figure>
-    <figure>
-      <img src="./images/white-peugeot.webp" width="775" height="358" loading="lazy" decoding="async" alt="مدل پیکسلی پژو سفید">
-      <figcaption>پژو سفید</figcaption>
-    </figure>
-  </div>
-</section></div></section>
-<section class="content" id="adventures"><div class="wrap"><div class="section-head"><small>وقت ماجراجوییه</small><h2>ماجراجویی بعدی تو چیه؟</h2><p>یکی رو انتخاب کن و وارد بازی شو.</p></div><div class="cards"><article class="card"><div class="icon">🎭</div><h3>رول‌پلی (Roleplay)</h3><p>یک شخصیت انتخاب کن، زندگی خودت رو توی شهر بساز و داستان مخصوص خودت رو بازی کن.</p><a class="label" href="#servers">ورود به رول‌پلی ←</a></article><article class="card"><div class="icon">🕶️</div><h3>خلافکاری و تعقیب‌وگریز</h3><p>نقش خلافکار رو بازی کن، مأموریت انجام بده و از دست پلیس فرار کن.</p><a class="label" href="#servers">شروع مأموریت ←</a></article><article class="card"><div class="icon">🚓</div><h3>پلیس و شهروندی</h3><p>از شهر محافظت کن، قانون رو اجرا کن یا زندگی روزمره‌ات رو در شهر ادامه بده.</p><a class="label" href="#servers">انتخاب نقش ←</a></article></div></div></section>
-<section class="content store" id="store"><div class="wrap"><div class="section-head"><h2>فروشگاه گلابی‌کرفت</h2><p>رنک گلابی، بسته‌های پول بازی و آیتم‌های رول‌پلی را ببین.</p></div><div class="actions"><a class="btn" href="./shop.html">رفتن به فروشگاه</a><a class="btn secondary" href="./support.html">ارسال درخواست پشتیبانی</a></div></div></section>
-<section class="content" id="challenges"><div class="wrap"><div class="section-head"><small>خودتو به چالش بکش</small><h2>چالش‌های گلابی‌کرفت</h2><p>برای رقابت آماده‌ای؟</p></div><div class="cards"><article class="card challenge"><div class="icon">🏆</div><h3>چالش هفتگی</h3><p>هر هفته یک مأموریت تازه برای ساختن و خلاقیت.</p><span class="label">به‌زودی</span></article><article class="card challenge"><div class="icon">⚔️</div><h3>نبرد دوستانه</h3><p>مهارتت رو در رقابت‌های دوستانه امتحان کن.</p><span class="label">به‌زودی</span></article><article class="card challenge"><div class="icon">🧩</div><h3>معمای بقا</h3><p>با فکر و همکاری از مرحله‌های سخت عبور کن.</p><span class="label">به‌زودی</span></article></div></div></section>
-<section class="content" id="servers"><div class="wrap"><div class="section-head"><small>CONNECT / 03</small><h2>آماده‌ای وارد شهر بشی؟</h2><p>گلابی‌کرفت فقط روی Minecraft Java Edition در دسترس است.</p></div><div class="connection"><article class="card"><div class="icon">🖥️</div><h3>Minecraft Java</h3><p>از منوی Multiplayer، گزینه Add Server را انتخاب کن و آدرس رسمی سرور را وارد کن.</p><p class="label">آدرس سرور <code dir="ltr">p14.pfmc.ir:1069</code></p></article></div></div></section>
-<section class="content" id="news"><div class="wrap"><div class="section-head"><small> CITY JOURNAL / 05</small><h2>اخبار و آپدیت‌های شهر</h2></div><div class="cards"><article class="card"><span class="product-tag">امکانات شهر</span><h3>گوشی و خودپرداز</h3><p>با امکانات ارتباطی و بانکی شهر آشنا شو.</p><a class="label" href="#city">مشاهده تصاویر ←</a></article><article class="card"><span class="product-tag">خودروها</span><h3>نمایشگاه خودرو</h3><p>وانت آبی و پژو سفید را در گالری ببین.</p><a class="label" href="#feature-gallery">نمایشگاه ←</a></article><article class="card"><span class="product-tag">فروشگاه</span><h3>بازار گلابی</h3><p>بسته‌های پول بازی و رنک ویژه را بررسی کن.</p><a class="label" href="./shop.html">ورود به فروشگاه ←</a></article></div></div></section>
-<section class="content" id="guide"><div class="wrap"><div class="section-head"><small>CITIZEN HANDBOOK / 06</small><h2>راهنمای شهروندی</h2></div><div class="cards"><article class="card"><h3>۰۱ / ورود به شهر</h3><p>ماینکرفت Java را باز کن، وارد Multiplayer شو و آدرس سرور را اضافه کن.</p><button class="btn" type="button" id="copyIP">کپی آدرس سرور</button></article><article class="card"><h3>۰۲ / انتخاب نقش</h3><p>شخصیت خودت را بساز و با توجه به قوانین شهر نقش‌آفرینی کن. برای نقش‌های ویژه با مدیریت هماهنگ کن.</p></article><article class="card"><h3>۰۳ / اقتصاد شهر</h3><p>با خودپرداز، صرافی و امکانات شهر آشنا شو و پیش از خرید شرایط فروشگاه را بررسی کن.</p></article></div><h2>قوانین پیشنهادی شهر</h2><p class="muted">این متن پیشنهادی است و تا تأیید مدیریت، قوانین رسمی محسوب نمی‌شود.</p><div class="faq"><details><summary>احترام به بازیکنان</summary><p>توهین، آزار و مزاحمت خارج از نقش ممنوع باشد.</p></details><details><summary>رعایت اصول رول‌پلی</summary><p>از اطلاعات خارج از نقش برای کسب برتری استفاده نکن و بدون دلیل نقش‌آفرینی به دیگران آسیب نزن.</p></details><details><summary>بازی منصفانه</summary><p>از تقلب، سوءاستفاده از باگ و ابزارهای غیرمجاز استفاده نکن.</p></details></div></div></section>
-<section class="content" id="citizen"><div class="wrap"><div class="section-head"><small>CITY SERVICES / 07</small><h2>مرکز خدمات شهروندی</h2><p>درخواست خود را آماده کن و برای مدیریت بفرست.</p></div><div class="connection"><article class="card"><h3>درخواست استخدام</h3><form class="service-form" data-kind="استخدام"><label>نام کاربری ماینکرفت<input name="player" required pattern="[A-Za-z0-9_]{3,16}" maxlength="16" dir="ltr"></label><label>نقش مورد نظر<select name="topic"><option>پلیس</option><option>پزشک</option><option>تیم مدیریت</option></select></label><label>تجربه و توضیحات<textarea name="details" required maxlength="2000" rows="4"></textarea></label><button class="btn">آماده‌سازی درخواست</button><output></output></form></article><article class="card"><h3>پشتیبانی و گزارش مشکل</h3><p>برای مشکل سرور یا پیگیری سفارش، از فرم پشتیبانی استفاده کن.</p><a class="btn" href="./support.html">رفتن به پشتیبانی</a></article></div><p class="muted">فرم استخدام فایل درخواست را برای ارسال به مدیریت آماده می‌کند.</p></div></section>
-<section class="content" id="gallery"><div class="wrap"><div class="section-head"><small>MEDIA / 08</small><h2>گالری گلابی‌کرفت</h2></div><div class="media-grid"><a href="images/golabi-city-cover.webp" target="_blank" rel="noopener"><img src="images/golabi-city-cover.webp" loading="lazy" alt="نمای شهر"><span>نمای شهر ↗</span></a><a href="images/phone-atm-update.webp" target="_blank" rel="noopener"><img src="images/phone-atm-update.webp" loading="lazy" alt="گوشی و ATM"><span>گوشی و ATM ↗</span></a><a href="images/blue-pickup.webp" target="_blank" rel="noopener"><img src="images/blue-pickup.webp" loading="lazy" alt="وانت آبی"><span>وانت آبی ↗</span></a><a href="images/white-peugeot.webp" target="_blank" rel="noopener"><img src="images/white-peugeot.webp" loading="lazy" alt="پژو سفید"><span>پژو سفید ↗</span></a></div></div></section><section class="content" id="faq"><div class="wrap"><div class="section-head"><small>HELP CENTER / 04</small><h2>سوال‌های متداول</h2></div><div class="faq"><details><summary>رول‌پلی گلابی‌کرفت یعنی چی؟</summary><p>در دنیای بازی یک نقش انتخاب می‌کنی و با دیگر بازیکنان داستان شهر را می‌سازی.</p></details><details><summary>چطور رنک گلابی یا پول بازی بخرم؟</summary><p>از صفحهٔ فروشگاه محصولات و قیمت‌های پیشنهادی را ببین. ثبت سفارش پس از اتصال سرویس فروشگاه فعال می‌شود.</p></details><details><summary>تحویل سفارش چطور انجام می‌شود؟</summary><p>اگر زیبال در فروشگاه فعال باشد، وضعیت پرداخت را در «سفارش‌های من» می‌بینی. تحویل توسط مدیریت انجام می‌شود.</p></details><details><summary>آدرس سرور کجاست؟</summary><p>آدرس اتصال نسخه جاوا: p14.pfmc.ir:1069</p></details></div></div></section><div class="wrap final-cta"><h2>داستان بعدی شهر از تو شروع می‌شه 🍐</h2><p>نقشت رو انتخاب کن و امکانات فروشگاه رو ببین.</p><a class="btn" href="./shop.html">دیدن فروشگاه</a></div>
-</main>
-<footer><div class="wrap foot"><strong>🍐 گلابی‌<b>کرفت</b></strong><span>© ۲۰۲۶ گلابی‌کرفت | نسخه ۲٫۰</span><div class="foot-links"><a href="#faq">راهنما</a><a href="./shop.html">فروشگاه</a><a href="./support.html">پشتیبانی</a><a href="#home">بالای صفحه ↑</a></div></div></footer>
+  <a class="skip" href="#home">رفتن به محتوای اصلی</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="./" aria-label="خانهٔ گلابی‌کرفت"><span class="pear-mark" aria-hidden="true">🍐</span><span>گلابی‌کرفت<small lang="en" dir="ltr">GOLABICRAFT</small></span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">منو</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="منوی اصلی">
+        <a href="#gamemodes">حالت‌های بازی</a>
+        <a href="#leaderboard">برترین‌ها</a>
+        <a href="#rules">قوانین</a>
+        <a href="./support.html">پشتیبانی</a>
+      </nav>
+      <a class="button button-outline shop-link" href="./shop.html">فروشگاه</a>
+    </div>
+  </header>
 
-<script>(()=>{const ip='p14.pfmc.ir:1069';document.getElementById('copyIP').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(ip);e.target.textContent='آدرس کپی شد ✓'}catch{e.target.textContent=ip}});const nav=document.querySelector('header nav'),toggle=document.querySelector('.nav-toggle');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});document.querySelectorAll('.service-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const body=['گلابی‌کرفت — '+form.dataset.kind,'بازیکن: '+d.get('player'),'موضوع: '+d.get('topic'),'توضیحات: '+d.get('details')].join('\n');const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='golabicraft-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);form.querySelector('output').textContent='فایل درخواست آماده شد؛ آن را برای مدیریت ارسال کن.'}));})();</script></body></html>
+  <main>
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <span class="edition" lang="en" dir="ltr">MINECRAFT JAVA EDITION</span>
+          <h1 id="home-title">گلابی<span>‌کرفت</span></h1>
+          <p>وارد شهر شو، نقشت رو انتخاب کن و با دوست‌هات توی دنیای ماینکرفت زندگی شهری بساز.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#servers">ورود به سرور</a>
+            <a class="button button-outline" href="#trailer">تماشای تریلر</a>
+          </div>
+          <div class="hero-address"><code dir="ltr">p14.pfmc.ir:1069</code><button class="copy-ip" type="button" data-copy-ip>کپی آدرس</button></div>
+        </div>
+        <figure class="hero-art">
+          <div class="hero-frame">
+            <img class="hero-city" src="images/golabi-city-cover.webp" alt="نمای خیابان‌های شهر گلابی‌کرفت" fetchpriority="high">
+          </div>
+          <img class="hero-player" src="images/golabicraft-warrior.png" alt="" aria-hidden="true">
+          <figcaption>نمای شهر گلابی‌کرفت</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section shell" id="gamemodes" aria-labelledby="modes-title">
+      <div class="section-intro"><h2 id="modes-title">حالت‌های بازی</h2><p>برای شروع، سراغ نقشی برو که دوست داری.</p></div>
+      <div class="mode-grid" id="adventures">
+        <article class="mode-card">
+          <img src="images/golabi-city-cover.webp" alt="" loading="lazy">
+          <div><h3>رول‌پلی شهری</h3><p>در شهر نقش بگیر، با بازیکن‌ها معامله کن و با خودروهای شهر رفت‌وآمد کن.</p><a class="text-link" href="#city">امکانات شهر</a></div>
+        </article>
+        <article class="mode-card mode-civic">
+          <img src="images/blue-pickup.webp" alt="" loading="lazy">
+          <div><h3>پلیس و خلافکار</h3><p>در نقش پلیس یا خلافکار، داستانت رو با بقیهٔ بازیکن‌ها جلو ببر.</p><a class="text-link" href="#rules">قوانین نقش‌آفرینی</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="leaderboard" aria-labelledby="leaderboard-title">
+      <div class="section-intro"><h2 id="leaderboard-title">برترین‌های شهر</h2></div>
+      <div class="surface status-panel"><strong>آمار بازیکنان هنوز به سایت وصل نشده.</strong><p>پس از اتصال آمار سرور، رتبه‌بندی بازیکنان اینجا نمایش داده می‌شه.</p></div>
+    </section>
+
+    <section class="section shell detail-grid" id="trailer" aria-labelledby="trailer-title">
+      <div class="section-intro"><h2 id="trailer-title">قبل از ورود، شهر رو ببین</h2><p>تریلر گلابی‌کرفت از خیابون‌ها و فضای بازی.</p></div>
+      <video controls playsinline preload="none" poster="images/golabi-city-cover.webp" aria-label="تریلر گلابی‌کرفت">
+        <source src="trailer%20golabi.mp4" type="video/mp4">
+        <a href="trailer%20golabi.mp4">تماشای تریلر</a>
+      </video>
+    </section>
+
+    <section class="section shell" id="city" aria-labelledby="city-title">
+      <div class="section-intro"><h2 id="city-title">امکانات شهر</h2><p>تماس، رفت‌وآمد و خرید و فروش درون بازی.</p></div>
+      <div class="card-grid">
+        <article class="surface"><h3>گوشی و دیوار گلابی</h3><p>آگهی خرید و فروش ثبت کن و از گوشی به آگهی‌دهنده پیام بده.</p></article>
+        <article class="surface"><h3>خودپرداز و صرافی</h3><p>امور بانکی شخصیتت رو از داخل شهر انجام بده.</p></article>
+        <article class="surface"><h3>خودرو و نمایشگاه</h3><p>با ماشین‌های بازی داخل شهر رفت‌وآمد کن.</p></article>
+      </div>
+      <div class="gallery" id="feature-gallery">
+        <figure><a href="images/phone-atm-update.webp"><img src="images/phone-atm-update.webp" loading="lazy" alt="تصویر معرفی گوشی و خودپرداز گلابی‌کرفت"></a><figcaption>گوشی و خودپرداز</figcaption></figure>
+        <figure><a href="images/blue-pickup.webp"><img src="images/blue-pickup.webp" loading="lazy" alt="وانت آبی پیکسلی گلابی‌کرفت"></a><figcaption>وانت آبی</figcaption></figure>
+        <figure><a href="images/white-peugeot.webp"><img src="images/white-peugeot.webp" loading="lazy" alt="پژوی سفید پیکسلی گلابی‌کرفت"></a><figcaption>پژوی سفید</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section shell" id="rules" aria-labelledby="rules-title">
+      <div class="section-intro"><h2 id="rules-title">راهنما و قوانین پیشنهادی شهر</h2></div>
+      <div class="details-list" id="guide">
+        <details><summary>احترام به بازیکنان</summary><p>به بازیکن‌ها توهین نکن و اختلاف خارج از نقش رو وارد بازی نکن.</p></details>
+        <details><summary>رعایت اصول رول‌پلی</summary><p>اطلاعاتی رو که خارج از نقش به دست آوردی وارد داستان شخصیتت نکن.</p></details>
+        <details><summary>بازی منصفانه</summary><p>از تقلب، باگ یا ابزار غیرمجاز برای گرفتن برتری استفاده نکن.</p></details>
+      </div>
+    </section>
+
+    <section class="section shell" id="servers" aria-labelledby="connect-title">
+      <div class="connect-panel">
+        <div><h2 id="connect-title">چطور وارد سرور بشم؟</h2><p>در Minecraft Java وارد Multiplayer شو، Add Server رو بزن و آدرس رو وارد کن.</p></div>
+        <div class="hero-address"><code dir="ltr">p14.pfmc.ir:1069</code><button class="copy-ip" type="button" data-copy-ip>کپی آدرس</button></div>
+      </div>
+    </section>
+
+    <section class="section shell service-grid" id="store" aria-label="فروشگاه و خدمات بازیکنان">
+      <article class="surface"><h2>فروشگاه</h2><p>رنک گلابی، بسته‌های پول بازی و آیتم‌های رول‌پلی رو ببین.</p><a class="button button-primary" href="./shop.html">رفتن به فروشگاه</a></article>
+      <article class="surface"><h2>پشتیبانی</h2><p>برای مشکل ورود، حساب بازیکن یا پیگیری سفارش، فرم پشتیبانی رو باز کن.</p><a class="button button-outline" href="./support.html">رفتن به پشتیبانی</a></article>
+    </section>
+
+    <section class="section shell" id="citizen" aria-labelledby="citizen-title">
+      <details class="surface apply-card">
+        <summary id="citizen-title">درخواست همکاری در شهر</summary>
+        <form class="service-form" id="recruit-form">
+          <label>نام کاربری ماینکرفت<input name="player" required pattern="[A-Za-z0-9_]{3,16}" maxlength="16" dir="ltr"></label>
+          <label>نقش مورد نظر<select name="topic"><option>پلیس</option><option>پزشک</option><option>تیم مدیریت</option></select></label>
+          <label>تجربه و توضیحات<textarea name="details" required maxlength="2000" rows="4"></textarea></label>
+          <button class="button button-outline" type="submit">دانلود درخواست</button>
+          <output aria-live="polite"></output>
+        </form>
+      </details>
+    </section>
+
+    <section class="section shell" id="challenges" aria-labelledby="challenges-title">
+      <div class="section-intro"><h2 id="challenges-title">چالش‌ها و خبرهای شهر</h2></div>
+      <div class="card-grid" id="news">
+        <article class="surface"><h3>چالش ساخت‌وساز</h3><p>زمان برگزاری هنوز اعلام نشده.</p></article>
+        <article class="surface"><h3>به‌روزرسانی گوشی شهر</h3><p>تصاویر گوشی و خودپرداز رو در امکانات شهر ببین.</p><a class="text-link" href="#feature-gallery">دیدن تصاویر</a></article>
+        <article class="surface"><h3>بازار گلابی</h3><p>محصولات رول‌پلی در صفحهٔ فروشگاه.</p><a class="text-link" href="./shop.html">دیدن محصولات</a></article>
+      </div>
+    </section>
+
+    <section class="section shell" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-intro"><h2 id="gallery-title">گالری گلابی‌کرفت</h2></div>
+      <a class="gallery-link" href="images/golabi-city-cover.webp"><img src="images/golabi-city-cover.webp" loading="lazy" alt="دید پرنده به شهر گلابی‌کرفت"></a>
+    </section>
+
+    <section class="section shell" id="faq" aria-labelledby="faq-title">
+      <div class="section-intro"><h2 id="faq-title">سؤال‌های متداول</h2></div>
+      <div class="details-list">
+        <details><summary>از چه نسخه‌ای وارد بازی بشم؟</summary><p>برای ورود از Minecraft Java Edition استفاده کن و <a href="#servers">راهنمای اتصال</a> رو ببین.</p></details>
+        <details><summary>سفارش رو از کجا پیگیری کنم؟</summary><p>بعد از ثبت، وضعیت سفارش از بخش <a href="./shop.html#order-history">سفارش‌های من</a> دیده می‌شه. برای پیگیری بیشتر می‌تونی به <a href="./support.html">پشتیبانی</a> سر بزنی.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-layout"><strong>گلابی‌کرفت</strong><nav aria-label="پیوندهای پایین صفحه"><a href="#servers">راهنمای ورود</a><a href="./shop.html">فروشگاه</a><a href="./support.html">پشتیبانی</a></nav></div></footer>
+  <div class="live-status" id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>

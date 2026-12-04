@@ -63,3 +63,7 @@ footer {border-block-start:1px solid var(--line);border-block-end:0;color:var(--
 #admin-login {max-width:23rem;margin-block-end:1rem}
 .payment-controls {display:flex;flex-wrap:wrap;gap:.45rem;margin-block-start:.6rem}
 .payment-controls .feedback {flex-basis:100%}
+/* Shared GolabiCraft palette for the store and support pages. */
+:root {--background:#101815;--panel:#17231e;--panel-deep:#101915;--line:#34443a;--text:#f3faed;--muted:#becfc2;--accent:#c9fd68}
+body {background:radial-gradient(ellipse at 82% 0%,#26433a 0%,transparent 34rem),var(--background)}
+body header,body footer {background:#151f19}
